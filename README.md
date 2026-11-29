@@ -198,6 +198,13 @@ Covered themes include:
 
 ## Daily PySpark Interview Practice
 
+### Latest Practice — 2026-11-29
+
+- [Time-Based Rolling Metrics with RANGE Windows](daily/2026-11-29-range-window-rolling-metrics.py) — calculates an inclusive trailing 7 × 24-hour sales total for irregular store events. Compares a self-join baseline with a value-based RANGE window, explains duplicate-timestamp peer semantics versus ROWS frames, and includes exact expected-value assertions, output-equivalence checks, physical-plan inspection, skew/precision trade-offs, and interview follow-ups.
+
+Run with `spark-submit daily/2026-11-29-range-window-rolling-metrics.py` on PySpark 3.x.
+
+
 ### Latest Practice — 2026-11-25
 
 - [Time-Zone-Safe Event Timestamp Normalization & DST Handling](daily/2026-11-25-timezone-safe-event-timestamps.py) — parses offset-bearing ISO-8601 events into canonical UTC instants, derives region-local business dates from an IANA time-zone lookup, and quarantines malformed timestamps or unknown regions. Includes New York's repeated fall-back hour, UTC-versus-local-date assertions, baseline and broadcast-lookup implementations, output-equivalence checks, formatted physical-plan inspection, production caveats, and interview follow-ups.
