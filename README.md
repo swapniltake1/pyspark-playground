@@ -198,6 +198,13 @@ Covered themes include:
 
 ## Daily PySpark Interview Practice
 
+### Latest Practice — 2026-11-30
+
+- [Cardinality-Safe Dimension Enrichment & Join Amplification Detection](daily/2026-11-30-cardinality-safe-dimension-enrichment.py) — profiles customer-dimension key cardinality before fact enrichment, collapses deterministic replay duplicates, quarantines conflicting business payloads, and preserves missing/conflicting fact keys with explicit statuses. Compares an unsafe left-join baseline with a guarded narrow-projection/broadcast path, and asserts row-count preservation, non-inflated financial totals, status counts, and deterministic winner selection.
+
+Run with `spark-submit daily/2026-11-30-cardinality-safe-dimension-enrichment.py` on PySpark 3.x.
+
+
 ### Latest Practice — 2026-11-29
 
 - [Time-Based Rolling Metrics with RANGE Windows](daily/2026-11-29-range-window-rolling-metrics.py) — calculates an inclusive trailing 7 × 24-hour sales total for irregular store events. Compares a self-join baseline with a value-based RANGE window, explains duplicate-timestamp peer semantics versus ROWS frames, and includes exact expected-value assertions, output-equivalence checks, physical-plan inspection, skew/precision trade-offs, and interview follow-ups.
