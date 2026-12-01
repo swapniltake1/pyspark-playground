@@ -198,6 +198,13 @@ Covered themes include:
 
 ## Daily PySpark Interview Practice
 
+### Latest Practice — 2026-12-01
+
+- [Deterministic Row Hashing & Snapshot Change Detection](daily/2026-12-01-deterministic-row-hashing-and-change-detection.py) — compares current and incoming customer snapshots, normalizes business attributes, and classifies inserts, updates, unchanged rows, and deletes. Compares null-safe column-by-column matching with a narrow SHA-256 fingerprint join; explains explicit null serialization, unique-key requirements, collision trade-offs, shuffle-width reduction, and when hashing may not outperform direct comparisons. Includes realistic in-memory DataFrames, expected classification/count assertions, formatted physical-plan inspection, and interview follow-ups.
+
+Run with `spark-submit daily/2026-12-01-deterministic-row-hashing-and-change-detection.py` on PySpark 3.x.
+
+
 ### Latest Practice — 2026-11-30
 
 - [Cardinality-Safe Dimension Enrichment & Join Amplification Detection](daily/2026-11-30-cardinality-safe-dimension-enrichment.py) — profiles customer-dimension key cardinality before fact enrichment, collapses deterministic replay duplicates, quarantines conflicting business payloads, and preserves missing/conflicting fact keys with explicit statuses. Compares an unsafe left-join baseline with a guarded narrow-projection/broadcast path, and asserts row-count preservation, non-inflated financial totals, status counts, and deterministic winner selection.
