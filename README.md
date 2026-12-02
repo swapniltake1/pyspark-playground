@@ -198,6 +198,13 @@ Covered themes include:
 
 ## Daily PySpark Interview Practice
 
+### Latest Practice — 2026-12-02
+
+- [Range Partitioning & Sorted Partition Writes](daily/2026-12-02-range-partitioning-and-sorted-partition-writes.py) — compares hash repartitioning with sampled range repartitioning for timestamped clickstream events, then applies deterministic partition-local sorting. Includes realistic in-memory DataFrames, row-equivalence and financial-control assertions, local-sort and non-overlapping range-boundary checks, formatted physical-plan inspection, AQE/sampling/skew trade-offs, storage-pruning caveats, and interview follow-ups.
+
+Run with `spark-submit daily/2026-12-02-range-partitioning-and-sorted-partition-writes.py` on PySpark 3.x.
+
+
 ### Latest Practice — 2026-12-01
 
 - [Deterministic Row Hashing & Snapshot Change Detection](daily/2026-12-01-deterministic-row-hashing-and-change-detection.py) — compares current and incoming customer snapshots, normalizes business attributes, and classifies inserts, updates, unchanged rows, and deletes. Compares null-safe column-by-column matching with a narrow SHA-256 fingerprint join; explains explicit null serialization, unique-key requirements, collision trade-offs, shuffle-width reduction, and when hashing may not outperform direct comparisons. Includes realistic in-memory DataFrames, expected classification/count assertions, formatted physical-plan inspection, and interview follow-ups.
