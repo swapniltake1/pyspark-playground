@@ -198,6 +198,14 @@ Covered themes include:
 
 ## Daily PySpark Interview Practice
 
+### Latest Practice — 2026-12-03
+
+- [Interval Overlap Detection with Running Window Maxima](daily/2026-12-03-interval-overlap-detection.py) — detects conflicting resource reservations using half-open interval semantics, quarantines invalid intervals, and compares a pairwise self-join with a sorted window that tracks the maximum prior end time. Includes nested-interval edge cases, exact conflict-pair and row assertions, formatted physical-plan inspection, and performance trade-offs.
+
+Run with `spark-submit daily/2026-12-03-interval-overlap-detection.py` on PySpark 3.x.
+
+
+
 ### Latest Practice — 2026-12-02
 
 - [Range Partitioning & Sorted Partition Writes](daily/2026-12-02-range-partitioning-and-sorted-partition-writes.py) — compares hash repartitioning with sampled range repartitioning for timestamped clickstream events, then applies deterministic partition-local sorting. Includes realistic in-memory DataFrames, row-equivalence and financial-control assertions, local-sort and non-overlapping range-boundary checks, formatted physical-plan inspection, AQE/sampling/skew trade-offs, storage-pruning caveats, and interview follow-ups.
