@@ -1,3 +1,9 @@
+### Daily PySpark Interview Practice — 2026-12-04
+
+- [Referential Integrity Audits & Safe Dimension Enrichment](daily/2026-12-04-referential-integrity-audits.py) — validates nullable and unknown fact keys, detects duplicate dimension business keys, prevents join fan-out by excluding ambiguous keys, and compares a readable baseline with projected broadcast-assisted joins. Includes deterministic sample DataFrames, expected status counts, baseline/optimized equivalence assertions, physical-plan inspection, optimization trade-offs, and interview follow-ups.
+
+Run with `spark-submit daily/2026-12-04-referential-integrity-audits.py` on PySpark 3.x.
+
 # Pyspark-PlayGround
 
 ## Overview
