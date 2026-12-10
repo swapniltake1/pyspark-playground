@@ -459,3 +459,7 @@ Run with `spark-submit daily/2026-11-27-multi-source-settlement-reconciliation.p
 - [Structured Streaming Deduplication & Idempotent foreachBatch Writes](daily/2026-11-26-structured-streaming-idempotent-foreachbatch.py) — demonstrates event-time watermarks, bounded duplicate state, invalid-event filtering, micro-batch aggregation, and deterministic per-batch output. Explains why foreachBatch is at-least-once by default, why batch IDs alone do not deduplicate business events across batches, and how a production MERGE/UPSERT keyed by event_id strengthens sink idempotency.
 
 Run with `spark-submit daily/2026-11-26-structured-streaming-idempotent-foreachbatch.py` on Spark 3.5+. The sample uses a local JSON file stream and includes aggregate assertions.
+
+### Daily Practice — 2026-12-10
+
+- [Shared Transformations, Multi-Sink Fan-Out & Idempotent Batch Outputs](daily/2026-12-10-multi-sink-fanout-idempotency.py) — A runnable PySpark scenario that deduplicates replayed events, builds a shared curated DataFrame, compares recomputation with persistence, fans out to silver/gold/quarantine outputs, validates reconciliation, and verifies Parquet read-back.
