@@ -1,3 +1,9 @@
+### Daily PySpark Interview Practice — 2026-12-11
+
+- [Inventory Ledger Reconstruction & Overdraw Detection](daily/2026-12-11-inventory-ledger-reconstruction.py) — reconstructs warehouse/SKU on-hand quantities from ordered receipts and shipments using a deterministic cumulative window, flags the first overdraw movement, quarantines invalid movement contracts, and compares a readable baseline with a narrow-projection/broadcast-opening-balance path. Includes expected ending-balance assertions, output-equivalence checks, physical-plan inspection, snapshot/late-arrival trade-offs, and interview follow-ups.
+
+Run with `spark-submit daily/2026-12-11-inventory-ledger-reconstruction.py` on PySpark 3.3+.
+
 ### Daily PySpark Interview Practice — 2026-12-04
 
 - [Referential Integrity Audits & Safe Dimension Enrichment](daily/2026-12-04-referential-integrity-audits.py) — validates nullable and unknown fact keys, detects duplicate dimension business keys, prevents join fan-out by excluding ambiguous keys, and compares a readable baseline with projected broadcast-assisted joins. Includes deterministic sample DataFrames, expected status counts, baseline/optimized equivalence assertions, physical-plan inspection, optimization trade-offs, and interview follow-ups.
