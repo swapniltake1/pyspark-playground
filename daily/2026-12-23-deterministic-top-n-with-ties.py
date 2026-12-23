@@ -14,6 +14,8 @@ Run:
 Compatible with PySpark 3.3+.
 """
 
+from decimal import Decimal
+
 from pyspark.sql import SparkSession, Window
 from pyspark.sql import functions as F
 from pyspark.sql.types import (
@@ -32,19 +34,19 @@ def build_inputs(spark):
     ])
 
     rows = [
-        ("A", "L1", "P1", "300.00", "SETTLED", "2026-12-22 10:01:00"),
-        ("A", "L2", "P1", "180.00", "SETTLED", "2026-12-22 10:02:00"),
+        ("A", "L1", "P1", Decimal("300.00"), "SETTLED", "2026-12-22 10:01:00"),
+        ("A", "L2", "P1", Decimal("180.00"), "SETTLED", "2026-12-22 10:02:00"),
         # Replay/update of L2: latest ingested version must win.
-        ("A", "L2", "P1", "200.00", "SETTLED", "2026-12-22 10:05:00"),
-        ("A", "L3", "P2", "400.00", "SETTLED", "2026-12-22 10:03:00"),
-        ("A", "L4", "P3", "400.00", "SETTLED", "2026-12-22 10:04:00"),
-        ("A", "L5", "P4", "100.00", "SETTLED", "2026-12-22 10:06:00"),
-        ("A", "L6", "P9", "999.00", "CANCELLED", "2026-12-22 10:07:00"),
-        ("A", "L7", None, "750.00", "SETTLED", "2026-12-22 10:08:00"),
-        ("B", "L8", "P1", "300.00", "SETTLED", "2026-12-22 11:01:00"),
-        ("B", "L9", "P2", "300.00", "SETTLED", "2026-12-22 11:02:00"),
-        ("B", "L10", "P2", "-50.00", "SETTLED", "2026-12-22 11:03:00"),
-        ("B", "L11", "P3", "200.00", "SETTLED", "2026-12-22 11:04:00"),
+        ("A", "L2", "P1", Decimal("200.00"), "SETTLED", "2026-12-22 10:05:00"),
+        ("A", "L3", "P2", Decimal("400.00"), "SETTLED", "2026-12-22 10:03:00"),
+        ("A", "L4", "P3", Decimal("400.00"), "SETTLED", "2026-12-22 10:04:00"),
+        ("A", "L5", "P4", Decimal("100.00"), "SETTLED", "2026-12-22 10:06:00"),
+        ("A", "L6", "P9", Decimal("999.00"), "CANCELLED", "2026-12-22 10:07:00"),
+        ("A", "L7", None, Decimal("750.00"), "SETTLED", "2026-12-22 10:08:00"),
+        ("B", "L8", "P1", Decimal("300.00"), "SETTLED", "2026-12-22 11:01:00"),
+        ("B", "L9", "P2", Decimal("300.00"), "SETTLED", "2026-12-22 11:02:00"),
+        ("B", "L10", "P2", Decimal("-50.00"), "SETTLED", "2026-12-22 11:03:00"),
+        ("B", "L11", "P3", Decimal("200.00"), "SETTLED", "2026-12-22 11:04:00"),
     ]
     return spark.createDataFrame(rows, schema)
 
@@ -78,7 +80,7 @@ def baseline_solution(lines, top_n=2):
         .agg(F.sum("net_amount").alias("net_sales"))
     )
 
-    by_sales = Window.partitionBy("branch_id).orderBy(F.col("net_sales").desc())
+    by_sales = Window.partitionBy("branch_id").orderBy(F.col("net_sales").desc())
     return (
         product_sales
         .withColumn("sales_rank", F.dense_rank().over(by_sales))
@@ -102,13 +104,13 @@ def optimized_solution(lines, top_n=2):
 
     canonical_valid = (
         narrow
+        .withColumn("_rn", F.row_number().over(latest_line))
+        .filter(F.col("_rn") == 1)
         .filter(
             (F.col("line_status") == "SETTLED")
             & F.col("product_id").isNotNull()
             & F.col("net_amount").isNotNull()
         )
-        .withColumn("_rn", F.row_number().over(latest_line))
-        .filter(F.col("_rn") == 1)
         .select("branch_id", "product_id", "net_amount")
     )
 
@@ -120,7 +122,7 @@ def optimized_solution(lines, top_n=2):
         .agg(F.sum("net_amount").alias("net_sales"))
     )
 
-    by_sales = Window.partitionBy("branch_id).orderBy(F.col("net_sales").desc())
+    by_sales = Window.partitionBy("branch_id").orderBy(F.col("net_sales").desc())
     return (
         product_sales
         .withColumn("sales_rank", F.dense_rank().over(by_sales))
@@ -152,9 +154,9 @@ def main():
 
     expected = [
         ("A", "P1", "500.00", 1),
-        ("A", "P2", "400.00", 2),
-        ("A", "P3", "400.00", 2),
-        ("B", "P1", "300.00", 1),
+        ("A", "P2", Decimal("400.00"), 2),
+        ("A", "P3", Decimal("400.00"), 2),
+        ("B", "P1", Decimal("300.00"), 1),
         ("B", "P2", "250.00", 2),
     ]
 
