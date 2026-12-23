@@ -469,3 +469,9 @@ Run with `spark-submit daily/2026-11-26-structured-streaming-idempotent-foreachb
 ### Daily Practice — 2026-12-10
 
 - [Shared Transformations, Multi-Sink Fan-Out & Idempotent Batch Outputs](daily/2026-12-10-multi-sink-fanout-idempotency.py) — A runnable PySpark scenario that deduplicates replayed events, builds a shared curated DataFrame, compares recomputation with persistence, fans out to silver/gold/quarantine outputs, validates reconciliation, and verifies Parquet read-back.
+
+### Daily PySpark Interview Practice — 2026-12-23
+
+- [Deterministic Top-N per Group with Tie Handling](daily/2026-12-23-deterministic-top-n-with-ties.py) — a runnable retail analytics exercise that canonicalizes replayed transaction lines, computes net product sales by branch, and returns the top two products while preserving ties at the cutoff. Compares a straightforward and narrow-projection implementation, uses DecimalType for currency, validates deterministic expected results, and discusses dense_rank versus rank/row_number, replay ordering, AQE, and shuffle inspection.
+
+Run with `spark-submit daily/2026-12-23-deterministic-top-n-with-ties.py` on PySpark 3.3+.
