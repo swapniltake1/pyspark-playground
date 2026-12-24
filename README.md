@@ -1,3 +1,9 @@
+### Daily PySpark Interview Practice — 2026-12-24
+
+- [Telemetry Sequence Gap Detection with Window Functions](daily/2026-12-24-sequence-gap-detection.py) — removes replayed device events, detects missing sequence ranges with `lag()`, and expands bounded gaps into missing sequence IDs. Compares a self-join/anti-join baseline with a partitioned ordered-window solution; includes deterministic sample DataFrames, expected gap and missing-ID assertions, physical-plan inspection, scalability caveats for very large gaps, and interview follow-ups.
+
+Run with `spark-submit daily/2026-12-24-sequence-gap-detection.py` on PySpark 3.x.
+
 ### Daily PySpark Interview Practice — 2026-12-11
 
 - [Inventory Ledger Reconstruction & Overdraw Detection](daily/2026-12-11-inventory-ledger-reconstruction.py) — reconstructs warehouse/SKU on-hand quantities from ordered receipts and shipments using a deterministic cumulative window, flags the first overdraw movement, quarantines invalid movement contracts, and compares a readable baseline with a narrow-projection/broadcast-opening-balance path. Includes expected ending-balance assertions, output-equivalence checks, physical-plan inspection, snapshot/late-arrival trade-offs, and interview follow-ups.
