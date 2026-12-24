@@ -65,15 +65,7 @@ def main():
             F.col("l.sequence_no").alias("previous_no"),
             F.col("r.sequence_no").alias("next_no"),
         )
-        .where(
-            ~F.exists(
-                F.sequence(
-                    F.col("previous_no") + F.lit(1),
-                    F.col("next_no") - F.lit(1),
-                ),
-                lambda x: F.lit(False),
-            )
-        )
+
     )
     # Keep only adjacent observed values: no observed sequence lies between.
     baseline_gaps = (
