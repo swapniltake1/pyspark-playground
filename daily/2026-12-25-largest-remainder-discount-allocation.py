@@ -65,9 +65,7 @@ def baseline(lines, discounts):
     # Integer division and modulo keep the allocation arithmetic exact.
     numerator = F.col("discount_cents") * F.col("gross_cents")
     prepared = (valid
-        .withColumn("base_cents", F.floor(
-            numerator / F.col("order_gross_cents")
-        ).cast("long"))
+        .withColumn("base_cents", F.expr("(discount_cents * gross_cents) DIV order_gross_cents").cast("long"))
         .withColumn("remainder_numerator",
                     F.pmod(numerator, F.col("order_gross_cents"))))
 
@@ -116,9 +114,7 @@ def optimized(lines, discounts):
 
     numerator = F.col("discount_cents") * F.col("gross_cents")
     prepared = (valid
-        .withColumn("base_cents", F.floor(
-            numerator / F.col("order_gross_cents")
-        ).cast("long"))
+        .withColumn("base_cents", F.expr("(discount_cents * gross_cents) DIV order_gross_cents").cast("long"))
         .withColumn("remainder_numerator",
                     F.pmod(numerator, F.col("order_gross_cents"))))
 
