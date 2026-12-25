@@ -1,3 +1,9 @@
+### Daily PySpark Interview Practice — 2026-12-25
+
+- [Exact Proportional Discount Allocation with the Largest Remainder Method](daily/2026-12-25-largest-remainder-discount-allocation.py) — allocates order-level discounts to line items in integer cents, using quotient/remainder arithmetic and deterministic tie-breaking so every order reconciles exactly. Compares a groupBy-plus-join baseline with a narrow window-based implementation, quarantines orders with no valid gross basis, and includes expected allocation and reconciliation assertions, physical-plan inspection, optimization trade-offs, and interview follow-ups.
+
+Run with `spark-submit daily/2026-12-25-largest-remainder-discount-allocation.py` on PySpark 3.x.
+
 ### Daily PySpark Interview Practice — 2026-12-24
 
 - [Telemetry Sequence Gap Detection with Window Functions](daily/2026-12-24-sequence-gap-detection.py) — removes replayed device events, detects missing sequence ranges with `lag()`, and expands bounded gaps into missing sequence IDs. Compares a self-join/anti-join baseline with a partitioned ordered-window solution; includes deterministic sample DataFrames, expected gap and missing-ID assertions, physical-plan inspection, scalability caveats for very large gaps, and interview follow-ups.
