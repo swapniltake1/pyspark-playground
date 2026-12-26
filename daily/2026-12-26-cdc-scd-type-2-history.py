@@ -34,12 +34,12 @@ def build_events(spark):
     ])
     rows = [
         ("e1", "C1", 1, "UPSERT", "Pune",   "Silver", 1),
+        ("e3", "C1", 4, "DELETE", None,     None,     1),  # arrives before seq 2
         ("e2", "C1", 2, "UPSERT", "Mumbai", "Gold",   1),
         ("e2", "C1", 2, "UPSERT", "Mumbai", "Gold",   1),  # replay
-        ("e3", "C1", 4, "DELETE", None,     None,     1),
         ("e4", "C2", 1, "UPSERT", "Nanded", "Gold",   1),
+        ("e6", "C2", 3, "UPSERT", "Pune",   "Platinum", 1),  # arrives before seq 2
         ("e5", "C2", 2, "UPSERT", "Nanded", "Gold",   1),  # no-op
-        ("e6", "C2", 3, "UPSERT", "Pune",   "Platinum", 1),
         ("e7", "C3", 1, "UPSERT", "Delhi",  "Silver", 1),
     ]
     return spark.createDataFrame(rows, schema)
