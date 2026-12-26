@@ -1,3 +1,9 @@
+### Daily PySpark Interview Practice — 2026-12-26
+
+- [CDC to SCD Type 2 Dimension History](daily/2026-12-26-cdc-scd-type-2-history.py) — converts replayed and out-of-order customer change events into non-overlapping historical versions. Uses event replay deduplication, key/sequence conflict checks, null-safe change detection with `lag()`, and `lead()` to close versions on updates or deletes. Includes a projected optimized path, expected-history and current-row assertions, physical-plan inspection, late-arrival/idempotency trade-offs, and interview follow-ups.
+
+Run with `spark-submit daily/2026-12-26-cdc-scd-type-2-history.py` on PySpark 3.x.
+
 ### Daily PySpark Interview Practice — 2026-12-25
 
 - [Exact Proportional Discount Allocation with the Largest Remainder Method](daily/2026-12-25-largest-remainder-discount-allocation.py) — allocates order-level discounts to line items in integer cents, using quotient/remainder arithmetic and deterministic tie-breaking so every order reconciles exactly. Compares a groupBy-plus-join baseline with a narrow window-based implementation, quarantines orders with no valid gross basis, and includes expected allocation and reconciliation assertions, physical-plan inspection, optimization trade-offs, and interview follow-ups.
