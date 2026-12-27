@@ -1,3 +1,9 @@
+### Daily PySpark Interview Practice — 2026-12-27
+
+- [Cohort Retention & Calendar-Complete Metrics](daily/2026-12-27-cohort-retention-calendar-completion.py) — assigns customers to their first completed-purchase month, deduplicates replayed orders, calculates monthly active-customer retention, and completes missing cohort-month combinations with zero-activity rows. Compares a readable aggregate/join baseline with a narrow customer-month grain and broadcast-assisted cohort-size lookup; includes expected cohort assertions, DecimalType sample data, physical-plan inspection, scale considerations, and interview follow-ups.
+
+Run with `spark-submit daily/2026-12-27-cohort-retention-calendar-completion.py` on PySpark 3.x.
+
 ### Daily PySpark Interview Practice — 2026-12-26
 
 - [CDC to SCD Type 2 Dimension History](daily/2026-12-26-cdc-scd-type-2-history.py) — converts replayed and out-of-order customer change events into non-overlapping historical versions. Uses event replay deduplication, key/sequence conflict checks, null-safe change detection with `lag()`, and `lead()` to close versions on updates or deletes. Includes a projected optimized path, expected-history and current-row assertions, physical-plan inspection, late-arrival/idempotency trade-offs, and interview follow-ups.
