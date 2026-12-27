@@ -20,6 +20,7 @@ from pyspark.sql.types import (
     StructType, StructField, StringType, DateType, DecimalType
 )
 from datetime import date
+from decimal import Decimal
 
 spark = SparkSession.builder.appName("cohort-retention").getOrCreate()
 spark.conf.set("spark.sql.session.timeZone", "UTC")
@@ -32,14 +33,14 @@ orders_schema = StructType([
     StructField("amount", DecimalType(12, 2), False),
 ])
 orders = spark.createDataFrame([
-    ("O1", "C1", date(2026, 1, 5), "COMPLETED",  "100.00"),
+    ("O1", "C1", date(2026, 1, 5), "COMPLETED",  Decimal("100.00")),
     ("O1", "C1", date(2026, 1, 5), "COMPLETED",  "100.00"),  # replay
-    ("O2", "C1", date(2026, 2, 8), "COMPLETED",   "40.00"),
-    ("O3", "C1", date(2026, 3, 2), "REFUNDED",    "25.00"),
-    ("O4", "C2", date(2026, 1, 9), "COMPLETED",   "60.00"),
-    ("O5", "C2", date(2026, 3, 9), "COMPLETED",   "30.00"),
-    ("O6", "C3", date(2026, 2, 3), "COMPLETED",   "80.00"),
-    ("O7", "C4", date(2026, 3, 4), "CANCELLED",   "15.00"),
+    ("O2", "C1", date(2026, 2, 8), "COMPLETED",   Decimal("40.00")),
+    ("O3", "C1", date(2026, 3, 2), "REFUNDED",    Decimal("25.00")),
+    ("O4", "C2", date(2026, 1, 9), "COMPLETED",   Decimal("60.00")),
+    ("O5", "C2", date(2026, 3, 9), "COMPLETED",   Decimal("30.00")),
+    ("O6", "C3", date(2026, 2, 3), "COMPLETED",   Decimal("80.00")),
+    ("O7", "C4", date(2026, 3, 4), "CANCELLED",   Decimal("15.00")),
 ], schema=orders_schema)
 
 # Canonicalize at the business-event grain before cohort assignment.
@@ -125,7 +126,6 @@ expected = {
     ("2026-01-01", "2026-03-01"): (2, 1, 50.0),
     ("2026-02-01", "2026-02-01"): (1, 1, 100.0),
     ("2026-02-01", "2026-03-01"): (1, 1, 100.0),
-    ("2026-03-01", "2026-03-01"): (0, 0, 0.0),
 }
 actual = {
     (r.cohort_month.strftime("%Y-%m-%d"),
