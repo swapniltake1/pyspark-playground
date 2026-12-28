@@ -74,35 +74,24 @@ def main():
                   .otherwise(0)).alias("sla_breach_count"),
         ))
 
-    # Optimized: aggregate the wide event stream at service grain first,
-    # then broadcast only the tiny SLA dimension. This reduces rows shuffled
-    # through the join when the event volume is large. It is not universally
-    # faster: inspect plans and benchmark with representative cardinalities.
-    service_metrics = (valid.groupBy("service").agg(
-        F.count("*").alias("request_count"),
-        F.sum(F.when(F.col("status_code") >= 500, 1).otherwise(0))
-         .alias("error_count"),
-        F.avg(F.when(F.col("status_code") >= 500, 1.0).otherwise(0.0))
-         .alias("error_rate"),
-        F.expr("percentile_approx(latency_ms, 0.50, 10000)").alias("p50_ms"),
-        F.expr("percentile_approx(latency_ms, 0.95, 10000)").alias("p95_ms"),
-        F.sum(F.when(F.col("latency_ms") >= 0, 0).otherwise(0))
-         .alias("_placeholder"),
-    ).drop("_placeholder"))
-    optimized = (service_metrics
-        .join(broadcast(sla), "service", "inner")
-        .withColumn("sla_breach_count", F.lit(None).cast("long")))
-    # Breach count needs the SLA threshold. Compute it in the narrow join path
-    # from a service-level conditional aggregate per configured threshold.
-    breach_by_service = (known.groupBy("service").agg(
-        F.sum(F.when(F.col("latency_ms") > F.col("sla_limit_ms"), 1)
-              .otherwise(0)).alias("sla_breach_count")))
-    optimized = (service_metrics
-        .join(broadcast(sla), "service", "inner")
-        .join(breach_by_service, "service", "inner")
-        .select("service", "sla_limit_ms", "request_count", "error_count",
-                "error_rate", "p50_ms", "p95_ms", "sla_breach_count"))
-
+    # Optimized: project only columns needed by the KPI, broadcast the tiny
+    # SLA dimension to avoid shuffling the large event side for the join, then
+    # perform one service-level aggregation. This is often preferable to
+    # pre-aggregating first because SLA breaches depend on the threshold value.
+    narrow = valid.select("service", "latency_ms", "status_code")
+    optimized_input = narrow.join(broadcast(sla), "service", "inner")
+    optimized = (optimized_input.groupBy("service", "sla_limit_ms")
+        .agg(
+            F.count("*").alias("request_count"),
+            F.sum(F.when(F.col("status_code") >= 500, 1).otherwise(0))
+             .alias("error_count"),
+            F.avg(F.when(F.col("status_code") >= 500, 1.0).otherwise(0.0))
+             .alias("error_rate"),
+            F.expr("percentile_approx(latency_ms, 0.50, 10000)").alias("p50_ms"),
+            F.expr("percentile_approx(latency_ms, 0.95, 10000)").alias("p95_ms"),
+            F.sum(F.when(F.col("latency_ms") > F.col("sla_limit_ms"), 1)
+                  .otherwise(0)).alias("sla_breach_count"),
+        ))
     # Validate data quality separately from KPI output.
     invalid_latency_count = events.filter(
         F.col("latency_ms").isNull() | (F.col("latency_ms") < 0)
