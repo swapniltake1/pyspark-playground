@@ -1,3 +1,9 @@
+### Daily PySpark Interview Practice — 2026-12-28
+
+- [API SLA Percentile Observability](daily/2026-12-28-api-sla-percentile-observability.py) — builds service-level request/error metrics, approximate P50/P95 latency, and SLA-breach counts from realistic API events. Compares a join-then-aggregate baseline with a narrow-projection, broadcast-SLA implementation; validates invalid-latency and unknown-service quarantine counts, KPI denominators, expected metrics, and baseline/optimized equivalence. Includes formatted physical-plan inspection, percentile accuracy trade-offs, and interview follow-ups.
+
+Run with `spark-submit daily/2026-12-28-api-sla-percentile-observability.py` on PySpark 3.x.
+
 ### Daily PySpark Interview Practice — 2026-12-27
 
 - [Cohort Retention & Calendar-Complete Metrics](daily/2026-12-27-cohort-retention-calendar-completion.py) — assigns customers to their first completed-purchase month, deduplicates replayed orders, calculates monthly active-customer retention, and completes missing cohort-month combinations with zero-activity rows. Compares a readable aggregate/join baseline with a narrow customer-month grain and broadcast-assisted cohort-size lookup; includes expected cohort assertions, DecimalType sample data, physical-plan inspection, scale considerations, and interview follow-ups.
