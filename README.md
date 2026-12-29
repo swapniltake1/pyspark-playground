@@ -1,3 +1,9 @@
+### Daily PySpark Interview Practice — 2026-12-29
+
+- [Consecutive Purchase Streaks & Gap-and-Island Analysis](daily/2026-12-29-consecutive-purchase-streaks.py) — deduplicates customer purchase dates, identifies consecutive calendar-day islands, and returns each customer's longest streak. Compares a lag-plus-running-sum baseline with a row-number/date-ordinal technique; includes deterministic DataFrame inputs, expected island and longest-streak assertions, physical-plan inspection, optimization trade-offs, and interview follow-ups.
+
+Run with `spark-submit daily/2026-12-29-consecutive-purchase-streaks.py` on PySpark 3.x.
+
 ### Daily PySpark Interview Practice — 2026-12-28
 
 - [API SLA Percentile Observability](daily/2026-12-28-api-sla-percentile-observability.py) — builds service-level request/error metrics, approximate P50/P95 latency, and SLA-breach counts from realistic API events. Compares a join-then-aggregate baseline with a narrow-projection, broadcast-SLA implementation; validates invalid-latency and unknown-service quarantine counts, KPI denominators, expected metrics, and baseline/optimized equivalence. Includes formatted physical-plan inspection, percentile accuracy trade-offs, and interview follow-ups.
