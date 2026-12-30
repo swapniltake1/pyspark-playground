@@ -1,3 +1,9 @@
+### Daily PySpark Interview Practice — 2026-12-30
+
+- [Watermark-Bounded Streaming Deduplication & Event-Time Windows](daily/2026-12-30-watermarked-streaming-deduplication.py) — counts unique device events in five-minute event-time windows from an at-least-once source. Includes a runnable batch baseline and narrow-projection implementation with exact expected-count/equivalence assertions, plus an optional Structured Streaming rate-source demo using a 10-minute watermark and `dropDuplicatesWithinWatermark`. Explains state retention, late-event semantics, checkpointing, sink idempotency, and interview follow-ups.
+
+Run batch assertions with `spark-submit daily/2026-12-30-watermarked-streaming-deduplication.py`; append `--stream` for the live rate-source demo (PySpark 3.5+).
+
 ### Daily PySpark Interview Practice — 2026-12-29
 
 - [Consecutive Purchase Streaks & Gap-and-Island Analysis](daily/2026-12-29-consecutive-purchase-streaks.py) — deduplicates customer purchase dates, identifies consecutive calendar-day islands, and returns each customer's longest streak. Compares a lag-plus-running-sum baseline with a row-number/date-ordinal technique; includes deterministic DataFrame inputs, expected island and longest-streak assertions, physical-plan inspection, optimization trade-offs, and interview follow-ups.
