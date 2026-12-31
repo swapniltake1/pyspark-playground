@@ -1,3 +1,9 @@
+### Daily PySpark Interview Practice — 2026-12-31
+
+- [Customer Basket Jaccard Similarity without Item-Level Self-Joins](daily/2026-12-31-customer-basket-jaccard-similarity.py) — builds distinct completed-order product sets per customer and calculates pairwise Jaccard similarity. Compares an exploded item-pair join baseline with a compact-array implementation using native `array_intersect` and `array_union`; includes explicit schemas, replayed product lines, cancelled-order exclusion, exact expected-score/equivalence assertions, physical-plan inspection, scale trade-offs, and interview follow-ups.
+
+Run with `spark-submit daily/2026-12-31-customer-basket-jaccard-similarity.py` on PySpark 3.x.
+
 ### Daily PySpark Interview Practice — 2026-12-30
 
 - [Watermark-Bounded Streaming Deduplication & Event-Time Windows](daily/2026-12-30-watermarked-streaming-deduplication.py) — counts unique device events in five-minute event-time windows from an at-least-once source. Includes a runnable batch baseline and narrow-projection implementation with exact expected-count/equivalence assertions, plus an optional Structured Streaming rate-source demo using a 10-minute watermark and `dropDuplicatesWithinWatermark`. Explains state retention, late-event semantics, checkpointing, sink idempotency, and interview follow-ups.
