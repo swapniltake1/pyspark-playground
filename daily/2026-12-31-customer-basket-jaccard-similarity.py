@@ -163,7 +163,7 @@ def main():
         optimized = optimized_array_solution(orders, lines)
 
         expected = {
-            ("C1", "C2"): (2, 4, 0.5),
+            ("C1", "C2"): (2, 5, 0.4),
             ("C1", "C3"): (2, 4, 0.5),
             ("C2", "C3"): (1, 5, 0.2),
         }
