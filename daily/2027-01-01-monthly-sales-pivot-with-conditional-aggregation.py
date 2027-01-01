@@ -12,6 +12,8 @@ Run:
     spark-submit daily/2027-01-01-monthly-sales-pivot-with-conditional-aggregation.py
 """
 
+from decimal import Decimal
+
 from pyspark.sql import SparkSession, functions as F
 from pyspark.sql.types import (
     StructType, StructField, StringType, DecimalType
@@ -34,14 +36,14 @@ schema = StructType([
 ])
 
 rows = [
-    ("S01", "East", "Books", "Jan",  "100.00"),
-    ("S02", "East", "Games", "Jan",   "50.00"),
-    ("S03", "East", "Books", "Feb",   "80.00"),
-    ("S04", "West", "Books", "Jan",   "40.00"),
-    ("S05", "West", "Games", "Feb",   "70.00"),
-    ("S06", "West", "Games", "Jan",   "30.00"),
-    ("S07", "East", "Books", "Jan",   "25.00"),
-    ("S08", "East", "Games", "Mar",   "99.00"),  # unsupported month
+    ("S01", "East", "Books", "Jan",  Decimal("100.00")),
+    ("S02", "East", "Games", "Jan",   Decimal("50.00")),
+    ("S03", "East", "Books", "Feb",   Decimal("80.00")),
+    ("S04", "West", "Books", "Jan",   Decimal("40.00")),
+    ("S05", "West", "Games", "Feb",   Decimal("70.00")),
+    ("S06", "West", "Games", "Jan",   Decimal("30.00")),
+    ("S07", "East", "Books", "Jan",   Decimal("25.00")),
+    ("S08", "East", "Games", "Mar",   Decimal("99.00")),  # unsupported month
     ("S09", "West", "Books", "Feb",    None),    # invalid amount
 ]
 raw = spark.createDataFrame(rows, schema)
@@ -56,7 +58,7 @@ valid = raw.filter(
 quarantine = raw.filter(
     F.col("region").isNull()
     | F.col("category").isNull()
-    | ~F.col("month").isin("Jan", "Feb")
+    | ~F.coalesce(F.col("month").isin("Jan", "Feb"), F.lit(False))
     | F.col("revenue").isNull()
 )
 
@@ -95,10 +97,10 @@ def canonical(df):
     ]
 
 expected = [
-    ("East", "Books", "125.00", "80.00"),
-    ("East", "Games", "50.00", "0.00"),
-    ("West", "Books", "40.00", "0.00"),
-    ("West", "Games", "30.00", "70.00"),
+    ("East", "Books", "125.00", Decimal("80.00")),
+    ("East", "Games", Decimal("50.00"), "0.00"),
+    ("West", "Books", Decimal("40.00"), "0.00"),
+    ("West", "Games", Decimal("30.00"), Decimal("70.00")),
 ]
 
 assert canonical(baseline) == expected, canonical(baseline)
