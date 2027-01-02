@@ -1,3 +1,9 @@
+### Daily PySpark Interview Practice — 2027-01-02
+
+- [Skewed Dimension Joins with Selective Deterministic Salting](daily/2027-01-02-skewed-dimension-join-with-selective-salting.py) — demonstrates a hot-key fact-to-dimension join, compares the unsalted baseline with selective salting of only the hot customer key, replicates only matching dimension rows across a fixed salt range, and re-aggregates to the original business grain. Includes explicit DataFrame schemas, deterministic sample facts, exact baseline/optimized total assertions, salt-distribution checks, formatted physical-plan inspection, AQE/broadcast trade-offs, and interview follow-ups.
+
+Run with `spark-submit daily/2027-01-02-skewed-dimension-join-with-selective-salting.py` on PySpark 3.x.
+
 ### Daily PySpark Interview Practice — 2027-01-01
 
 - [Monthly Sales Pivot vs Conditional Aggregation](daily/2027-01-01-monthly-sales-pivot-with-conditional-aggregation.py) — builds a stable region/category monthly revenue report from typed DataFrames, routes unsupported months and null amounts to quarantine, and compares an explicit-value pivot with conditional aggregation. Includes expected-output and equivalence assertions, physical-plan inspection, shuffle/schema-width trade-offs, and interview follow-ups.
