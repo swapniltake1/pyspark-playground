@@ -9,6 +9,8 @@ The sample is intentionally small so assertions run locally. Salting is useful
 only when a measured hot key dominates a large join; it adds replication and
 should not be applied indiscriminately.
 """
+from decimal import Decimal
+
 from pyspark.sql import SparkSession, functions as F
 from pyspark.sql.types import (
     StructType, StructField, StringType, DecimalType
@@ -38,11 +40,11 @@ def main():
     ])
 
     facts = spark.createDataFrame([
-        ("O001", "C_HOT", "10.00"), ("O002", "C_HOT", "20.00"),
-        ("O003", "C_HOT", "30.00"), ("O004", "C_HOT", "40.00"),
-        ("O005", "C_HOT", "50.00"), ("O006", "C_HOT", "60.00"),
-        ("O007", "C_HOT", "70.00"), ("O008", "C_HOT", "80.00"),
-        ("O009", "C_COLD", "15.00"), ("O010", "C_COLD", "25.00"),
+        ("O001", "C_HOT", Decimal("10.00")), ("O002", "C_HOT", Decimal("20.00")),
+        ("O003", "C_HOT", Decimal("30.00")), ("O004", "C_HOT", Decimal("40.00")),
+        ("O005", "C_HOT", Decimal("50.00")), ("O006", "C_HOT", Decimal("60.00")),
+        ("O007", "C_HOT", Decimal("70.00")), ("O008", "C_HOT", Decimal("80.00")),
+        ("O009", "C_COLD", Decimal("15.00")), ("O010", "C_COLD", Decimal("25.00")),
     ], fact_schema).withColumn("amount", F.col("amount").cast("decimal(12,2)"))
 
     customers = spark.createDataFrame([
